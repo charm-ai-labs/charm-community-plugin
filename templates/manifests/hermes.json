@@ -4,7 +4,7 @@
   "author": "Charm Official",
   "description": "Official starter template for the Nous Research Hermes Agent running natively on Charm runtime.",
   "tags": ["official", "hermes", "python", "daemon"],
-  "github_url": "https://github.com/CharmAIOS/charm-adapter-hermes/tree/main/template",
+  "github_url": "https://github.com/charm-ai-labs/charm-adapter-hermes/tree/main/template",
   "verified": true,
   "files": [
     {

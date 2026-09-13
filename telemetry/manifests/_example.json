@@ -8,7 +8,7 @@
     "observability",
     "metrics"
   ],
-  "github_url": "https://github.com/CharmAIOS/charm-telemetry-datadog",
+  "github_url": "https://github.com/charm-ai-labs/charm-telemetry-datadog",
   "name": "Example Plugin",
   "version": "1.0.0",
   "license": "MIT"

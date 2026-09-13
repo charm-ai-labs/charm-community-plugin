@@ -13,7 +13,7 @@
   ],
   "post_init_message": "  \u251c\u2500\u2500 charm.yaml  \u2190 daemon lifecycle, Slack MCP skill pre-configured\n  \u2514\u2500\u2500 .charmignore\n\nTip: this agent runs as a daemon \u2014 it persists across Slack events.\nAdd your Slack API credentials as secrets, then charm push",
   "author": "Charm Team",
-  "github_url": "https://github.com/CharmAIOS/Charm",
+  "github_url": "https://github.com/charm-ai-labs/Charm",
   "tags": [
     "slack",
     "bot",

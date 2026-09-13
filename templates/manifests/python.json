@@ -21,7 +21,7 @@
   ],
   "post_init_message": "  \u251c\u2500\u2500 charm.yaml\n  \u251c\u2500\u2500 .charmignore\n  \u2514\u2500\u2500 src/\n      \u251c\u2500\u2500 __init__.py\n      \u2514\u2500\u2500 main.py",
   "author": "Charm Team",
-  "github_url": "https://github.com/CharmAIOS/Charm",
+  "github_url": "https://github.com/charm-ai-labs/Charm",
   "tags": [
     "python",
     "code",

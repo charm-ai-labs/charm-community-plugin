@@ -8,7 +8,7 @@
     "design",
     "color"
   ],
-  "github_url": "https://github.com/CharmAIOS/charm-community-plugin",
+  "github_url": "https://github.com/charm-ai-labs/charm-community-plugin",
   "name": "Example Plugin",
   "version": "1.0.0",
   "license": "MIT"

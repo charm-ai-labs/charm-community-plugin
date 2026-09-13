@@ -8,7 +8,7 @@
     "database",
     "kv"
   ],
-  "github_url": "https://github.com/CharmAIOS/charm-memory-redis",
+  "github_url": "https://github.com/charm-ai-labs/charm-memory-redis",
   "name": "Example Plugin",
   "version": "1.0.0",
   "license": "MIT"

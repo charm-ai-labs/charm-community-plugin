@@ -13,7 +13,7 @@
   ],
   "post_init_message": "  \u251c\u2500\u2500 charm.yaml  \u2190 system_prompt & web-search skill pre-configured\n  \u2514\u2500\u2500 .charmignore\n\nNext: edit charm.yaml to refine the system_prompt, then charm push",
   "author": "Charm Team",
-  "github_url": "https://github.com/CharmAIOS/Charm",
+  "github_url": "https://github.com/charm-ai-labs/Charm",
   "tags": [
     "research",
     "web-search",
