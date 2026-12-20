@@ -4,6 +4,7 @@ on:
     paths:
       - 'runtimes/manifests/*.json'
       - 'templates/manifests/*.json'
+      - 'scripts/check_templates.py'
       - 'adapters/manifests/*.json'
       - 'telemetry/manifests/*.json'
       - 'memory/manifests/*.json'
@@ -35,6 +36,15 @@ jobs:
           done
           exit $failed
         
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check embedded starter manifests without importing template code
+        run: |
+          python -m pip install PyYAML==6.0.3
+          python scripts/check_templates.py
+
       - name: Validate templates
         run: |
           shopt -s nullglob

@@ -42,7 +42,10 @@ Once your Pull Request is merged into `main`, our GitHub Actions will automatica
 ### Agent Templates
 - Category Folder: `templates/manifests/`
 - Schema: `schemas/template.schema.json`
-- Convert your project files into the required JSON structure.
+- Copy `templates/manifests/_example.json` and use a unique ID. The registry index is generated after merge.
+- Validate both the JSON and the embedded `charm.yaml`. Keep `output` under `interface`, and put input fields under `interface.input.properties`. Declare only key names under `runtime.adapter.environment_variables`.
+- Omit a shared Agent ID. Set `persona.version` for the starter and leave optional `release_notes` empty for authors to complete. Avoid predeclaring workspace compatibility without two-way data tests.
+- Review code before local validation. Test `charm validate .` and an authenticated `charm push . --dry-run` on the generated project. On the release preview use `--draft` to avoid immediate promotion.
 
 ### Custom Adapters
 - Category Folder: `adapters/manifests/`
