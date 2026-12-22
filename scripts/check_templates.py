@@ -35,6 +35,20 @@ def check(path):
     print(f"Validated {path.name}")
 
 
+def check_registry(category):
+    """A preview must ship the same starters and adapters that reviewers approved."""
+    root = Path(category)
+    entries = json.loads((root / "registry.json").read_text(encoding="utf-8"))[category]
+    sources = [json.loads(path.read_text(encoding="utf-8"))
+               for path in (root / "manifests").glob("*.json") if path.name != "_example.json"]
+    expected = {item["id"]: item for item in sources}
+    if (len(expected) != len(sources) or len(entries) != len(sources)
+            or {item["id"]: item for item in entries} != expected):
+        raise ValueError(f"Rebuild {category}/registry.json from its manifests before release")
+
+
 if __name__ == "__main__":
     for source in sorted(Path("templates/manifests").glob("*.json")):
         check(source)
+    for category in ("templates", "adapters"):
+        check_registry(category)

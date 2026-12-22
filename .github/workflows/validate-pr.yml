@@ -5,6 +5,8 @@ on:
       - 'runtimes/manifests/*.json'
       - 'templates/manifests/*.json'
       - 'scripts/check_templates.py'
+      - 'templates/registry.json'
+      - 'adapters/registry.json'
       - 'adapters/manifests/*.json'
       - 'telemetry/manifests/*.json'
       - 'memory/manifests/*.json'
