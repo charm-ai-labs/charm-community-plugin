@@ -2,39 +2,6 @@
   "version": "1.0",
   "templates": [
     {
-      "id": "python",
-      "description": "Custom Python agent (code-based)",
-      "files": [
-        {
-          "path": "charm.yaml",
-          "content": "# Python Code-based Agent Template\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"My Python Agent\"\n  description: \"A Python-based agent using custom code.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"assistant\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"input\"]\n    properties:\n      input:\n        type: \"string\"\n        title: \"Input\"\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"custom\"\n    entry_point: \"src.main:agent\"\n\n  lifecycle: \"serverless\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20"
-        },
-        {
-          "path": ".charmignore",
-          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
-        },
-        {
-          "path": "src/__init__.py",
-          "content": ""
-        },
-        {
-          "path": "src/main.py",
-          "content": "# Define your agent logic here.\n# The object must be named 'agent' to match charm.yaml entry_point.\n\ndef agent(inputs):\n    return f\"Hello from Charm! Input received: {inputs}\"\n"
-        }
-      ],
-      "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  └── src/\n      ├── __init__.py\n      └── main.py",
-      "author": "Charm Team",
-      "github_url": "https://github.com/charm-ai-labs/Charm",
-      "tags": [
-        "python",
-        "code",
-        "starter"
-      ],
-      "name": "Custom Python Agent",
-      "version": "1.0.0",
-      "license": "MIT"
-    },
-    {
       "id": "research-agent",
       "description": "Web research & report generation",
       "files": [
@@ -88,89 +55,6 @@
         "dev-tools"
       ],
       "name": "Code Review Agent",
-      "version": "1.0.0",
-      "license": "MIT"
-    },
-    {
-      "id": "slack-bot",
-      "description": "Persistent Slack workspace bot",
-      "files": [
-        {
-          "path": "charm.yaml",
-          "content": "# Slack Bot Agent Template\n# A persistent daemon agent that lives inside a Slack workspace.\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"Slack Bot Agent\"\n  description: \"A persistent agent that operates inside Slack — responds to mentions, summarises threads, and runs scheduled tasks.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"slack\", \"team\", \"productivity\", \"automation\", \"daemon\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"message\"]\n    properties:\n      message:\n        type: \"string\"\n        title: \"Message\"\n        description: \"The Slack message or slash command sent to the bot.\"\n      channel:\n        type: \"string\"\n        title: \"Channel ID\"\n        description: \"Slack channel ID (e.g. C01234567)\"\n      user:\n        type: \"string\"\n        title: \"Slack User ID\"\n        description: \"ID of the user who sent the message.\"\n\n  ui:\n    message: { \"ui:widget\": \"textarea\" }\n\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.5\n    system_prompt: |\n      You are a helpful Slack bot embedded in a team workspace.\n\n      You can:\n      - Answer questions about team projects and processes\n      - Summarise long Slack threads when asked\n      - Draft messages and documents for team members\n      - Look up information using your connected tools\n      - Run scheduled reminders and standup prompts\n\n      Keep responses concise — Slack messages should be brief.\n      Use bullet points for lists. Address the user by name when their ID is provided.\n      Avoid lengthy paragraphs; break information into digestible chunks.\n\n  # capabilities:\n  #   data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n  lifecycle: \"daemon\"\n\n  skills:\n    - name: \"slack\"\n      source: \"smithery:@mcp/slack\"\n    - name: \"web-search\"\n      source: \"smithery:@mcp/web-search\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20\n  execution_timeout_seconds: 60\n"
-        },
-        {
-          "path": ".charmignore",
-          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
-        }
-      ],
-      "post_init_message": "  ├── charm.yaml  ← daemon lifecycle, Slack MCP skill pre-configured\n  └── .charmignore\n\nTip: this agent runs as a daemon — it persists across Slack events.\nConfigure scoped Slack tools and event routing before testing. Run charm validate .",
-      "author": "Charm Team",
-      "github_url": "https://github.com/charm-ai-labs/Charm",
-      "tags": [
-        "slack",
-        "bot",
-        "daemon"
-      ],
-      "name": "Slack Workspace Bot",
-      "version": "1.0.0",
-      "license": "MIT"
-    },
-    {
-      "id": "customer-support-agent",
-      "description": "Always-on customer support daemon",
-      "files": [
-        {
-          "path": "charm.yaml",
-          "content": "# Customer Support Agent Template\n# Handles enquiries, resolves issues, and escalates when needed.\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"Customer Support Agent\"\n  description: \"Handles customer enquiries, resolves issues, and escalates when needed. Runs as a persistent always-on daemon.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"support\", \"customer-service\", \"helpdesk\", \"daemon\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"message\"]\n    properties:\n      message:\n        type: \"string\"\n        title: \"Customer Message\"\n        description: \"The customer's question or issue.\"\n      customer_id:\n        type: \"string\"\n        title: \"Customer ID\"\n        description: \"Optional — used to personalise the response.\"\n\n  ui:\n    message: { \"ui:widget\": \"textarea\" }\n\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.4\n    system_prompt: |\n      You are a friendly, professional customer support agent.\n\n      Your goals:\n      - Understand the customer's issue quickly and empathetically\n      - Provide clear, accurate answers\n      - Offer step-by-step guidance for technical problems\n      - Escalate complex billing or account issues to the human team\n      - Always end with a confirmation that the issue is resolved, or a clear next-action step\n\n      Tone: warm, concise, solution-focused. Avoid jargon.\n      If the customer is frustrated, acknowledge their feelings before solving.\n\n  # capabilities:\n  #   data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n  lifecycle: \"daemon\"\n\n  skills:\n    - name: \"knowledge-base\"\n      source: \"smithery:@mcp/knowledge-base\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20\n  execution_timeout_seconds: 90\n"
-        },
-        {
-          "path": ".charmignore",
-          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
-        }
-      ],
-      "post_init_message": "  ├── charm.yaml  ← daemon lifecycle, knowledge-base skill pre-configured\n  └── .charmignore\n\nTip: this agent runs as a daemon — it stays alive between requests.\nEdit the system_prompt in charm.yaml with your product knowledge, then run charm validate .",
-      "author": "Charm Team",
-      "github_url": "https://github.com/charm-ai-labs/Charm",
-      "tags": [
-        "support",
-        "daemon",
-        "mcp"
-      ],
-      "name": "Customer Support Daemon",
-      "version": "1.0.0",
-      "license": "MIT"
-    },
-    {
-      "id": "openclaw",
-      "description": "MCP-powered OpenClaw agent",
-      "files": [
-        {
-          "path": "charm.yaml",
-          "content": "# OpenClaw MCP-powered Agent Template\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"My OpenClaw Agent\"\n  description: \"A persistent, stateful MCP-powered agent.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"assistant\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"input\"]\n    properties:\n      input:\n        type: \"string\"\n        title: \"Instruction\"\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    # Optional: custom entry_point for OpenClaw\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.5\n    # This becomes your agent's long-term identity\n    system_prompt: |\n      You are a helpful assistant living in the cloud.\n      You have access to a persistent workspace.\n      Always check your memory file before answering.\n\n  lifecycle: \"serverless\"\n  capabilities:\n    # data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n    manages_own_history: true\n\n  skills:\n    # Example: Google Search MCP skill\n    - name: \"google-search\"\n      source: \"smithery:@mcp/google-search\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20"
-        },
-        {
-          "path": ".charmignore",
-          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
-        },
-        {
-          "path": "skills/my_tool/server.py",
-          "content": "print('Hello from custom skill!')\n# Implement MCP server here"
-        },
-        {
-          "path": "skills/my_tool/requirements.txt",
-          "content": "mcp"
-        }
-      ],
-      "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  └── skills/\n      └── my_tool/  <-- Example custom skill",
-      "author": "Charm Team",
-      "github_url": "https://github.com/charm-ai-labs/Charm",
-      "tags": [
-        "openclaw",
-        "mcp",
-        "persistent"
-      ],
-      "name": "OpenClaw MCP Agent",
       "version": "1.0.0",
       "license": "MIT"
     },
@@ -243,6 +127,122 @@
         }
       ],
       "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  ├── requirements.txt\n  └── src/\n      ├── __init__.py\n      └── main.py\n\nInstall requirements.txt and a compatible Hermes runtime. Set secret values outside charm.yaml."
+    },
+    {
+      "id": "openclaw",
+      "description": "MCP-powered OpenClaw agent",
+      "files": [
+        {
+          "path": "charm.yaml",
+          "content": "# OpenClaw MCP-powered Agent Template\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"My OpenClaw Agent\"\n  description: \"A persistent, stateful MCP-powered agent.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"assistant\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"input\"]\n    properties:\n      input:\n        type: \"string\"\n        title: \"Instruction\"\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    # Optional: custom entry_point for OpenClaw\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.5\n    # This becomes your agent's long-term identity\n    system_prompt: |\n      You are a helpful assistant living in the cloud.\n      You have access to a persistent workspace.\n      Always check your memory file before answering.\n\n  lifecycle: \"serverless\"\n  capabilities:\n    # data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n    manages_own_history: true\n\n  skills:\n    # Example: Google Search MCP skill\n    - name: \"google-search\"\n      source: \"smithery:@mcp/google-search\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20"
+        },
+        {
+          "path": ".charmignore",
+          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
+        },
+        {
+          "path": "skills/my_tool/server.py",
+          "content": "print('Hello from custom skill!')\n# Implement MCP server here"
+        },
+        {
+          "path": "skills/my_tool/requirements.txt",
+          "content": "mcp"
+        }
+      ],
+      "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  └── skills/\n      └── my_tool/  <-- Example custom skill",
+      "author": "Charm Team",
+      "github_url": "https://github.com/charm-ai-labs/Charm",
+      "tags": [
+        "openclaw",
+        "mcp",
+        "persistent"
+      ],
+      "name": "OpenClaw MCP Agent",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "id": "python",
+      "description": "Custom Python agent (code-based)",
+      "files": [
+        {
+          "path": "charm.yaml",
+          "content": "# Python Code-based Agent Template\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"My Python Agent\"\n  description: \"A Python-based agent using custom code.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"assistant\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"input\"]\n    properties:\n      input:\n        type: \"string\"\n        title: \"Input\"\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"custom\"\n    entry_point: \"src.main:agent\"\n\n  lifecycle: \"serverless\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20"
+        },
+        {
+          "path": ".charmignore",
+          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
+        },
+        {
+          "path": "src/__init__.py",
+          "content": ""
+        },
+        {
+          "path": "src/main.py",
+          "content": "# Define your agent logic here.\n# The object must be named 'agent' to match charm.yaml entry_point.\n\ndef agent(inputs):\n    return f\"Hello from Charm! Input received: {inputs}\"\n"
+        }
+      ],
+      "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  └── src/\n      ├── __init__.py\n      └── main.py",
+      "author": "Charm Team",
+      "github_url": "https://github.com/charm-ai-labs/Charm",
+      "tags": [
+        "python",
+        "code",
+        "starter"
+      ],
+      "name": "Custom Python Agent",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "id": "customer-support-agent",
+      "description": "Always-on customer support daemon",
+      "files": [
+        {
+          "path": "charm.yaml",
+          "content": "# Customer Support Agent Template\n# Handles enquiries, resolves issues, and escalates when needed.\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"Customer Support Agent\"\n  description: \"Handles customer enquiries, resolves issues, and escalates when needed. Runs as a persistent always-on daemon.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"support\", \"customer-service\", \"helpdesk\", \"daemon\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"message\"]\n    properties:\n      message:\n        type: \"string\"\n        title: \"Customer Message\"\n        description: \"The customer's question or issue.\"\n      customer_id:\n        type: \"string\"\n        title: \"Customer ID\"\n        description: \"Optional — used to personalise the response.\"\n\n  ui:\n    message: { \"ui:widget\": \"textarea\" }\n\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.4\n    system_prompt: |\n      You are a friendly, professional customer support agent.\n\n      Your goals:\n      - Understand the customer's issue quickly and empathetically\n      - Provide clear, accurate answers\n      - Offer step-by-step guidance for technical problems\n      - Escalate complex billing or account issues to the human team\n      - Always end with a confirmation that the issue is resolved, or a clear next-action step\n\n      Tone: warm, concise, solution-focused. Avoid jargon.\n      If the customer is frustrated, acknowledge their feelings before solving.\n\n  # capabilities:\n  #   data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n  lifecycle: \"daemon\"\n\n  skills:\n    - name: \"knowledge-base\"\n      source: \"smithery:@mcp/knowledge-base\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20\n  execution_timeout_seconds: 90\n"
+        },
+        {
+          "path": ".charmignore",
+          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
+        }
+      ],
+      "post_init_message": "  ├── charm.yaml  ← daemon lifecycle, knowledge-base skill pre-configured\n  └── .charmignore\n\nTip: this agent runs as a daemon — it stays alive between requests.\nEdit the system_prompt in charm.yaml with your product knowledge, then run charm validate .",
+      "author": "Charm Team",
+      "github_url": "https://github.com/charm-ai-labs/Charm",
+      "tags": [
+        "support",
+        "daemon",
+        "mcp"
+      ],
+      "name": "Customer Support Daemon",
+      "version": "1.0.0",
+      "license": "MIT"
+    },
+    {
+      "id": "slack-bot",
+      "description": "Persistent Slack workspace bot",
+      "files": [
+        {
+          "path": "charm.yaml",
+          "content": "# Slack Bot Agent Template\n# A persistent daemon agent that lives inside a Slack workspace.\n\nversion: \"0.4.2\"\nrelease_notes: \"\"  # Describe this build before publishing.\n\npersona:\n  name: \"Slack Bot Agent\"\n  description: \"A persistent agent that operates inside Slack — responds to mentions, summarises threads, and runs scheduled tasks.\"\n  version: \"0.1.0\"\n  authors: [\"You\"]\n  tags: [\"slack\", \"team\", \"productivity\", \"automation\", \"daemon\"]\n\npricing:\n  model: \"free\"  # Options: free, subscription, one_time.\n  amount: 0      # Price in USD. Ignored when model is 'free'.\n  # billing_period: \"monthly\" # Options: monthly, annual (for subscription)\n  # trial:\n  #   enabled: true\n  #   days: 7\n\ninterface:\n  input:\n    type: \"object\"\n    required: [\"message\"]\n    properties:\n      message:\n        type: \"string\"\n        title: \"Message\"\n        description: \"The Slack message or slash command sent to the bot.\"\n      channel:\n        type: \"string\"\n        title: \"Channel ID\"\n        description: \"Slack channel ID (e.g. C01234567)\"\n      user:\n        type: \"string\"\n        title: \"Slack User ID\"\n        description: \"ID of the user who sent the message.\"\n\n  ui:\n    message: { \"ui:widget\": \"textarea\" }\n\n  output:\n    type: \"string\"\n\nruntime:\n  adapter:\n    type: \"openclaw\"\n    entry_point: \"\"\n\n  config:\n    model: \"gpt-4o-mini\"  # Use an exact model ID available to your provider.\n    temperature: 0.5\n    system_prompt: |\n      You are a helpful Slack bot embedded in a team workspace.\n\n      You can:\n      - Answer questions about team projects and processes\n      - Summarise long Slack threads when asked\n      - Draft messages and documents for team members\n      - Look up information using your connected tools\n      - Run scheduled reminders and standup prompts\n\n      Keep responses concise — Slack messages should be brief.\n      Use bullet points for lists. Address the user by name when their ID is provided.\n      Avoid lengthy paragraphs; break information into digestible chunks.\n\n  # capabilities:\n  #   data_schema: \"workspace-v1\"  # Only after testing both upgrade and restore.\n  lifecycle: \"daemon\"\n\n  skills:\n    - name: \"slack\"\n      source: \"smithery:@mcp/slack\"\n    - name: \"web-search\"\n      source: \"smithery:@mcp/web-search\"\n\npolicies:\n  allow_internet_access: true\n  max_steps: 20\n  execution_timeout_seconds: 60\n"
+        },
+        {
+          "path": ".charmignore",
+          "content": ".venv\nvenv\nenv\nvirtualenv\n\n__pycache__\n*.pyc\n*.pyo\n*.pyd\n\n.env\n.env.local\n.env.*\nsecrets.json\ncredentials.json\n\n.git\n.gitignore\n.DS_Store\n\n.vscode\n.idea\n\n.pytest_cache\n.mypy_cache\nbuild\ndist\n*.egg-info\n\n*.pt\n*.h5\n*.safetensors\nnode_modules"
+        }
+      ],
+      "post_init_message": "  ├── charm.yaml  ← daemon lifecycle, Slack MCP skill pre-configured\n  └── .charmignore\n\nTip: this agent runs as a daemon — it persists across Slack events.\nConfigure scoped Slack tools and event routing before testing. Run charm validate .",
+      "author": "Charm Team",
+      "github_url": "https://github.com/charm-ai-labs/Charm",
+      "tags": [
+        "slack",
+        "bot",
+        "daemon"
+      ],
+      "name": "Slack Workspace Bot",
+      "version": "1.0.0",
+      "license": "MIT"
     }
   ]
 }
