@@ -9,11 +9,11 @@
   "files": [
     {
       "path": "charm.yaml",
-      "content": "version: \"0.4.2\"\n\npersona:\n  name: \"Hermes Agent\"\n  description: \"Self-improving AI agent with persistent memory\"\n\ninterface:\n  input:\n    type: object\n    properties:\n      query:\n        type: string\n  output:\n    type: string\n\nruntime:\n  adapter:\n    type: \"hermes\"\n    entry_point: \"src.main:agent\"\n  lifecycle: \"daemon\"\n  mode: \"full\"\n  capabilities:\n    manages_own_history: true\n  environment_variables:\n    models:\n      - OPENROUTER_API_KEY\n"
+      "content": "version: \"0.4.2\"\n\nrelease_notes: \"\"  # Describe this build before publishing.\npersona:\n  version: \"0.1.0\"\n  name: \"Hermes Agent\"\n  description: \"Self-improving AI agent with persistent memory\"\n  full_description: |\n    A Hermes Agent powered by Nous Research's open-source framework.\n    Features self-improving skills, cross-session memory with FTS5 search,\n    and multi-provider LLM support. Runs as a daemon for 24/7 availability.\n\ninterface:\n  input:\n    type: object\n    properties:\n      query:\n        type: string\n        description: \"The user's message or task for the agent.\"\n  output:\n    type: string\n\nruntime:\n  adapter:\n    type: \"hermes\"\n    entry_point: \"src.main:agent\"\n    environment_variables:\n      models: [OPENROUTER_API_KEY]\n  lifecycle: \"daemon\"\n  capabilities:\n    manages_own_history: true\n    # data_schema: \"memory-v1\"  # Only after testing reads and writes in both directions.\n\npolicies:\n  execution_timeout_seconds: 600\n"
     },
     {
       "path": ".charmignore",
-      "content": ".env\n__pycache__/\n*.pyc\n.venv\n"
+      "content": ".env\n.env.*\ncredentials.json\nsecrets.json\n__pycache__\n*.pyc\n.venv\n"
     },
     {
       "path": "requirements.txt",
@@ -25,8 +25,8 @@
     },
     {
       "path": "src/main.py",
-      "content": "\"\"\"\nHermes Agent Entry Point for Charm.\n\nThis module creates and exports a Hermes AIAgent instance configured for\nheadless execution inside the Charm Cloud Runner.\n\"\"\"\n\nimport os\n\ndef create_agent(**kwargs):\n    try:\n        from run_agent import AIAgent\n        kwargs.setdefault(\"model\", os.getenv(\"CHARM_HERMES_MODEL\", \"openrouter/auto\"))\n        kwargs.setdefault(\"quiet_mode\", True)\n        kwargs.setdefault(\"save_trajectories\", False)\n        return AIAgent(**kwargs)\n    except ImportError:\n        class DummyAgent:\n            def __init__(self, *args, **kw):\n                pass\n            def run_conversation(self, **kw):\n                return {\"response\": \"dummy output\"}\n        return DummyAgent()\n\nagent = create_agent\n"
+      "content": "\"\"\"\nHermes Agent Entry Point for Charm.\n\nThis module creates and exports a Hermes AIAgent instance configured for\nheadless execution inside the Charm Cloud Runner. The Charm adapter\n(charm-adapter-hermes) picks up this factory via the ``entry_point``\ndeclared in charm.yaml.\n\nCustomization:\n  - Change ``model`` to use a different LLM provider/model.\n  - Add ``enabled_toolsets`` / ``disabled_toolsets`` to control Hermes tools.\n  - Declare variable names under runtime.adapter.environment_variables. Keep values in secrets.\n\"\"\"\n\nimport os\n\n\ndef create_agent(**kwargs):\n    # Import lazily so validation works without starting the model runtime.\n    from run_agent import AIAgent\n    # The Charm adapter redirects HERMES_HOME before this runs,\n    # so all persistent data (sessions, skills, memory) will land on\n    # the daemon's persistent workspace automatically.\n    kwargs.setdefault(\"model\", os.getenv(\"CHARM_HERMES_MODEL\", \"openrouter/auto\"))\n    kwargs.setdefault(\"quiet_mode\", True)\n    kwargs.setdefault(\"save_trajectories\", False)\n    return AIAgent(**kwargs)\n\n\nagent = create_agent\n"
     }
   ],
-  "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  ├── requirements.txt\n  └── src/\n      ├── __init__.py\n      └── main.py\n\nConfigure your model by setting CHARM_HERMES_MODEL and OPENROUTER_API_KEY."
+  "post_init_message": "  ├── charm.yaml\n  ├── .charmignore\n  ├── requirements.txt\n  └── src/\n      ├── __init__.py\n      └── main.py\n\nInstall requirements.txt and a compatible Hermes runtime. Set secret values outside charm.yaml."
 }
