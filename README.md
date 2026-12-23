@@ -45,6 +45,8 @@ Once your Pull Request is merged into `main`, our GitHub Actions will automatica
 - Copy `templates/manifests/_example.json` and use a unique ID. The registry index is generated after merge.
 - Validate both the JSON and the embedded `charm.yaml`. Keep `output` under `interface`, and put input fields under `interface.input.properties`. Declare only key names under `runtime.adapter.environment_variables`.
 - Omit a shared Agent ID. Set `persona.version` for the starter and leave optional `release_notes` empty for authors to complete. Avoid predeclaring workspace compatibility without two-way data tests.
+- New OpenClaw examples use `gpt-6.1-terra`. Direct Terra tool calls require [Responses API support](https://developers.openai.com/api/docs/models/gpt-6.1-terra). The Hermes starter uses [`openai/gpt-6.1-terra` on OpenRouter](https://openrouter.ai/openai/gpt-6.1-terra). Check provider permissions and tool support before starting a daemon.
+- Set an explicit model in OpenClaw starters. Verify provider access, tool support and pricing before running a generated project. The model name does not enable hosted access or billing.
 - Review code before local validation. Test `charm validate .` and an authenticated `charm push . --dry-run` on the generated project. On the release preview use `--draft` to avoid immediate promotion.
 
 ### Custom Adapters

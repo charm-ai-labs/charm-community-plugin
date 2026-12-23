@@ -7,6 +7,14 @@ from pathlib import Path, PurePosixPath
 import yaml
 
 
+class UniqueKeyLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        result = super().construct_mapping(node, deep=deep)
+        if len(result) != len(node.value):
+            raise ValueError(f"Duplicate YAML key near line {node.start_mark.line + 1}")
+        return result
+
+
 def check(path):
     template = json.loads(path.read_text(encoding="utf-8"))
     files = {}
@@ -16,7 +24,7 @@ def check(path):
         if not key or relative.is_absolute() or ".." in relative.parts or key != str(relative) or key in files:
             raise ValueError(f"{path}: invalid or duplicate template file")
         files[key] = entry["content"]
-    data = yaml.safe_load(files["charm.yaml"])
+    data = yaml.load(files["charm.yaml"], Loader=UniqueKeyLoader)
     if data.get("id") or not re.fullmatch(r"0\.4(?:\.\d+)?", str(data["version"])):
         raise ValueError(f"{path}: use the supported manifest format and omit the Agent ID")
     if not re.fullmatch(r"\d+\.\d+\.\d+", data["persona"]["version"]):
@@ -29,6 +37,11 @@ def check(path):
         raise ValueError(f"{path}: required input missing from properties")
     if "environment_variables" in data["runtime"] or "mode" in data["runtime"]:
         raise ValueError(f"{path}: use adapter.environment_variables and lifecycle")
+    if data["runtime"]["adapter"]["type"] == "openclaw":
+        config = data["runtime"].get("config") or {}
+        for field in ("system_prompt", "model"):
+            if not isinstance(config.get(field), str) or not config[field].strip():
+                raise ValueError(f"{path}: set runtime.config.{field} explicitly")
     notes = data.get("release_notes", "")
     if not isinstance(notes, str) or len(notes) > 4000 or "\x00" in notes:
         raise ValueError(f"{path}: invalid release notes")
